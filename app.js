@@ -13,7 +13,7 @@ const reportCount = document.querySelector('#report-count');
 const urgentCount = document.querySelector('#urgent-count');
 const hoursCount = document.querySelector('#hours-count');
 
-const localStorageKey = 'jaryqoff-reports-v1';
+const reportStore = createOutageStore(JARYQ_CONFIG);
 const hoursFormat = new Intl.NumberFormat('en', { maximumSignificantDigits: 12 });
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium',
@@ -33,23 +33,6 @@ function element(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-
-function readLocalReports() {
-  const stored = JSON.parse(localStorage.getItem(localStorageKey) ?? '[]');
-  if (!Array.isArray(stored)) throw new Error('Invalid local reports');
-  return stored;
-}
-
-const reportStore = {
-  async list() {
-    return readLocalReports();
-  },
-  async save(outage) {
-    const report = { ...outage, created_at: new Date().toISOString() };
-    localStorage.setItem(localStorageKey, JSON.stringify([report, ...readLocalReports()]));
-    return report;
-  },
-};
 
 function showValidationErrors(errors = {}) {
   for (const name of ['district', 'type', 'hours']) {
@@ -176,6 +159,6 @@ form.addEventListener('submit', async (event) => {
 
 addOptions(form.elements.namedItem('district'), JaryqLogic.districts);
 addOptions(form.elements.namedItem('type'), JaryqLogic.types);
-document.querySelector('#storage-note').hidden = false;
+document.querySelector('#storage-note').hidden = !reportStore.isLocal;
 retry.addEventListener('click', loadReports);
 loadReports();
