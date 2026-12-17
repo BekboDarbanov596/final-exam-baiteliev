@@ -115,3 +115,10 @@ form .checkbox-row { display: flex; gap: 10px; align-items: flex-start; margin: 
 .badge { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: .78rem; font-weight: 750; }
 .badge.urgent { color: var(--urgent); background: #fae0e8; }
 .badge.normal { color: #52347a; background: #efe7fb; }
+
+.ranking { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
+.ranking-label { display: flex; justify-content: space-between; gap: 9px; margin-bottom: 5px; font-size: .89rem; }
+.ranking-label span { color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: right; }
+.ranking-track { height: 7px; overflow: hidden; border-radius: 99px; background: #f1e8f9; }
+.ranking-bar { height: 100%; border-radius: inherit; background: #a478d5; }
+.ranking-row:first-child .ranking-bar { background: #9960cb; }

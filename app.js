@@ -7,6 +7,11 @@ const boardStatus = document.querySelector('#board-status');
 const activity = document.querySelector('#activity');
 const reportList = document.querySelector('#report-list');
 const retry = document.querySelector('#retry');
+const ranking = document.querySelector('#village-ranking');
+const rankingState = document.querySelector('#ranking-state');
+const reportCount = document.querySelector('#report-count');
+const urgentCount = document.querySelector('#urgent-count');
+const hoursCount = document.querySelector('#hours-count');
 
 const localStorageKey = 'jaryqoff-reports-v1';
 const hoursFormat = new Intl.NumberFormat('en', { maximumSignificantDigits: 12 });
@@ -81,7 +86,32 @@ function renderReport(report) {
   return item;
 }
 
+function renderRanking(totals) {
+  const maximum = totals[0]?.hours ?? 0;
+  const rows = totals.map(({ district, hours }) => {
+    const item = element('li', 'ranking-row');
+    const header = element('div', 'ranking-label');
+    header.append(element('strong', '', district), element('span', '', `${hoursFormat.format(hours)} h`));
+    const track = element('div', 'ranking-track');
+    track.setAttribute('aria-hidden', 'true');
+    const bar = element('div', 'ranking-bar');
+    bar.style.width = maximum ? `${(hours / maximum) * 100}%` : '0%';
+    track.append(bar);
+    item.append(header, track);
+    return item;
+  });
+  ranking.replaceChildren(...rows);
+  ranking.hidden = rows.length === 0;
+  rankingState.hidden = rows.length > 0;
+}
+
 function renderReports() {
+  const totals = JaryqLogic.totalsByDistrict(reports);
+  reportCount.textContent = hoursFormat.format(reports.length);
+  urgentCount.textContent = hoursFormat.format(reports.filter(JaryqLogic.isUrgent).length);
+  hoursCount.textContent = hoursFormat.format(totals.reduce((sum, district) => sum + district.hours, 0));
+  rankingState.textContent = 'Village totals appear here when reports are available.';
+  renderRanking(totals);
   reportList.replaceChildren(...reports.map(renderReport));
   reportList.hidden = reports.length === 0;
   boardStatus.hidden = reports.length > 0;
@@ -94,6 +124,7 @@ async function loadReports() {
   boardStatus.hidden = false;
   boardStatus.classList.remove('error');
   boardStatus.textContent = 'Loading reports…';
+  rankingState.textContent = 'Loading village totals…';
   retry.hidden = true;
   submitButton.disabled = true;
 
@@ -102,6 +133,7 @@ async function loadReports() {
     renderReports();
   } catch {
     boardStatus.textContent = 'Could not load reports. Try again.';
+    rankingState.textContent = 'Village totals could not be loaded.';
     boardStatus.classList.add('error');
     retry.hidden = false;
   } finally {
