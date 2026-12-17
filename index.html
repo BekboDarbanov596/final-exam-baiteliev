@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ff">
+  <title>JaryqOff | Chui Outages</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./" aria-label="JaryqOff home"><span class="brand-icon" aria-hidden="true">ϟ</span> JaryqOff<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#report">Report an outage</a>
+        <a href="#activity">Activity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="location">Chui Region, Kyrgyzstan</p>
+        <h1 id="page-title">Utility outages</h1>
+        <p>Report electricity, water or heating cuts and see which villages have lost the most hours.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="hill hill-back"></span>
+        <span class="hill hill-front"></span>
+        <span class="house house-small"><span class="window"></span></span>
+        <span class="house house-large"><span class="window"></span><span class="door"></span></span>
+        <span class="spark spark-top"></span>
+        <span class="spark spark-bottom"></span>
+      </div>
+    </section>
+
+    <p id="storage-note" class="storage-note" hidden>Local preview. Reports are stored in this browser.</p>
+
+    <section class="metrics" aria-label="Outage summary">
+      <div class="metric"><span class="metric-label">Reports</span><strong id="report-count">—</strong></div>
+      <div class="metric"><span class="metric-label">Urgent reports</span><strong id="urgent-count" class="metric-urgent">—</strong></div>
+      <div class="metric"><span class="metric-label">Hours lost</span><strong id="hours-count">—</strong></div>
+    </section>
+
+    <div class="columns">
+      <section class="panel" id="report" aria-labelledby="report-heading">
+        <div class="section-heading">
+          <h2 id="report-heading">Report an outage</h2>
+        </div>
+        <form id="outage-form" novalidate>
+          <label for="district">Village</label>
+          <select id="district" name="district" aria-describedby="district-error" required><option value="">Select a village</option></select>
+          <p class="field-error" id="district-error" hidden></p>
+
+          <div class="form-row">
+            <div>
+              <label for="type">Utility</label>
+              <select id="type" name="type" aria-describedby="type-error" required><option value="">Select a utility</option></select>
+              <p class="field-error" id="type-error" hidden></p>
+            </div>
+            <div>
+              <label for="hours">Hours without service</label>
+              <input id="hours" name="hours" type="number" inputmode="decimal" min="0" step="any" aria-describedby="hours-error" placeholder="e.g. 2.5" required>
+              <p class="field-error" id="hours-error" hidden></p>
+            </div>
+          </div>
+
+          <label class="checkbox-row" for="priority">
+            <input id="priority" name="priority" type="checkbox">
+            <span><strong>Hospital or school affected</strong><small>These reports are always marked urgent.</small></span>
+          </label>
+
+          <button id="submit-report" class="button" type="submit">Submit report <span aria-hidden="true">↗</span></button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel ranking-panel" aria-labelledby="ranking-heading">
+        <div class="section-heading">
+          <h2 id="ranking-heading">Hours lost by village</h2>
+          <p>Total outage hours, highest first</p>
+        </div>
+        <p id="ranking-state" class="empty-box">Village totals appear here when reports are available.</p>
+        <ol id="village-ranking" class="ranking" hidden></ol>
+      </section>
+    </div>
+
+    <section class="panel activity-panel" id="activity" aria-labelledby="activity-heading" aria-busy="true">
+      <div class="section-heading">
+        <h2 id="activity-heading">Recent reports</h2>
+        <p>Newest submissions first</p>
+      </div>
+      <p id="board-status" class="empty-box" role="status" aria-live="polite">Loading reports…</p>
+      <button id="retry" class="button button-light" type="button" hidden>Retry loading</button>
+      <ul id="report-list" class="reports" hidden></ul>
+      <noscript><p>Enable JavaScript to submit and view reports.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>JaryqOff · Chui Region</span>
+    <span>Bayaman Baiteliev</span>
+  </footer>
+</body>
+</html>
